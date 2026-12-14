@@ -48,3 +48,18 @@ test('hides an incident from another user', async () => {
   const res = await request(app).get(`/api/incidents/${incidentId}`).set(as(bob));
   expect(res.status).toBe(404);
 });
+
+test('another user cannot update my incident', async () => {
+  const res = await request(app)
+    .patch(`/api/incidents/${incidentId}`)
+    .set(as(bob))
+    .send({ title: 'Hacked title' });
+  expect(res.status).toBe(404);
+});
+
+test('another user cannot delete my incident', async () => {
+  const res = await request(app)
+    .delete(`/api/incidents/${incidentId}`)
+    .set(as(bob));
+  expect(res.status).toBe(404);
+});
